@@ -10,6 +10,8 @@
   - [C4 views](https://github.com/sharpninja/beets-man/wiki/C4-Views)
   - [Code structure](https://github.com/sharpninja/beets-man/wiki/Code-Structure)
   - [CQRS interfaces](https://github.com/sharpninja/beets-man/wiki/CQRS-Interfaces)
+  - [ViewModels and presentation](https://github.com/sharpninja/beets-man/wiki/ViewModels-and-Presentation)
+  - [UI command catalog](https://github.com/sharpninja/beets-man/wiki/UI-Command-Catalog)
   - [LiteDB repositories](https://github.com/sharpninja/beets-man/wiki/LiteDB-Repositories)
 - Stage 0
   - [Stage 0 scope and status](https://github.com/sharpninja/beets-man/wiki/Stage-Zero)

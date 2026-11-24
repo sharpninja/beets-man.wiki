@@ -85,7 +85,7 @@ These ports show a host playlist write and a desktop catalog read. Desktop playl
 
 ## Collection ownership
 
-The [Structurizr entity definitions](https://github.com/sharpninja/beets-man/blob/db6e5869415cef35da220f04e37eb963480bfaa9/docs/architecture/litedb-entities.dsl) give each collection its document key, fields, and logical references. The [desktop entity view](https://github.com/sharpninja/beets-man/wiki/C4-Views#desktoplitedbentities) and [host entity view](https://github.com/sharpninja/beets-man/wiki/C4-Views#hostlitedbentities) sit beneath their corresponding C4 datastore containers. Arrows describe application references or transaction groupings, with relationships enforced by the owning repositories.
+The [Structurizr entity definitions](https://github.com/sharpninja/beets-man/blob/69347cd818dfb3e6ba4ce7a1f47fd746f86528ee/docs/architecture/litedb-entities.dsl) give each collection its document key, fields, and logical references. The [desktop entity view](https://github.com/sharpninja/beets-man/wiki/C4-Views#desktoplitedbentities) and [host entity view](https://github.com/sharpninja/beets-man/wiki/C4-Views#hostlitedbentities) sit beneath their corresponding C4 datastore containers. Arrows describe application references or transaction groupings, with relationships enforced by the owning repositories.
 
 | Database | Collections | Owner and access pattern |
 | --- | --- | --- |

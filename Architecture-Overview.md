@@ -4,9 +4,11 @@
 
 [CQRS application interfaces](https://github.com/sharpninja/beets-man/wiki/CQRS-Interfaces) · [LiteDB repository design](https://github.com/sharpninja/beets-man/wiki/LiteDB-Repositories) · [Code structure and implementation order](https://github.com/sharpninja/beets-man/wiki/Code-Structure)
 
+[ViewModel contracts](https://github.com/sharpninja/beets-man/wiki/ViewModels-and-Presentation) · [UI command catalog](https://github.com/sharpninja/beets-man/wiki/UI-Command-Catalog)
+
 [Desktop LiteDB entities](https://github.com/sharpninja/beets-man/wiki/C4-Views#desktoplitedbentities) · [Host LiteDB entities](https://github.com/sharpninja/beets-man/wiki/C4-Views#hostlitedbentities)
 
-[Structurizr workspace](https://github.com/sharpninja/beets-man/blob/db6e5869415cef35da220f04e37eb963480bfaa9/docs/architecture/workspace.dsl) is the canonical draft for system context, containers, desktop and host component views, deployment, and dynamic flows. Reconcile this file, diagram exports, code views, and decisions in each architectural change. Use the pinned `structurizr/structurizr:2026.09.19-noble` validator and exporter. The implementation gate must validate the DSL, regenerate exports in scratch space, and compare expected view keys and exported bytes. This is a Stage 0 design, so code names below describe intended boundaries.
+[Structurizr workspace](https://github.com/sharpninja/beets-man/blob/69347cd818dfb3e6ba4ce7a1f47fd746f86528ee/docs/architecture/workspace.dsl) is the canonical draft for system context, containers, desktop and host component views, deployment, and dynamic flows. Reconcile this file, diagram exports, code views, and decisions in each architectural change. Use the pinned `structurizr/structurizr:2026.09.19-noble` validator and exporter. The implementation gate must validate the DSL, regenerate exports in scratch space, and compare expected view keys and exported bytes. This is a Stage 0 design, so code names below describe intended boundaries.
 
 ## Desktop code boundaries
 

@@ -4,7 +4,7 @@ These are candidate implementation decisions for the recorded v1 scope. The requ
 
 ## Desktop and audio
 
-See the [C4 workspace](https://github.com/sharpninja/beets-man/blob/db6e5869415cef35da220f04e37eb963480bfaa9/docs/architecture/workspace.dsl), [CQRS application interfaces](https://github.com/sharpninja/beets-man/wiki/CQRS-Interfaces), and [LiteDB repository design](https://github.com/sharpninja/beets-man/wiki/LiteDB-Repositories) for component owners, request and handler signatures, and write transaction boundaries.
+See the [C4 workspace](https://github.com/sharpninja/beets-man/blob/69347cd818dfb3e6ba4ce7a1f47fd746f86528ee/docs/architecture/workspace.dsl), [CQRS application interfaces](https://github.com/sharpninja/beets-man/wiki/CQRS-Interfaces), and [LiteDB repository design](https://github.com/sharpninja/beets-man/wiki/LiteDB-Repositories) for component owners, request and handler signatures, and write transaction boundaries.
 
 - The internal dispatcher accepts a typed request and dispatches to one registered handler. A request context carries correlation ID and cancellation; the result distinguishes success, validation, conflict, cancellation, and dependency failure. Queries read immutable projections. Serialize mutations by the state they modify. No library job may block a navigation handler.
 - Route UI changes through an async adapter bound to `Dispatcher.UIThread`. A presentation delta carries its view or session key plus sequence. Ignore stale deltas after a newer update or when the owning view is closed. Keep dialog ownership at the window shell so changing presentation does not move draft or keyboard focus.
