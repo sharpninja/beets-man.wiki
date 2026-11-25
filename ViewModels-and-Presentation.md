@@ -1,6 +1,6 @@
 # ViewModels and UI command contracts
 
-The [C4 workspace](https://github.com/sharpninja/beets-man/blob/69347cd818dfb3e6ba4ce7a1f47fd746f86528ee/docs/architecture/workspace.dsl) identifies the desktop presentation, projection, scheduler, and CQRS components. ViewModels and [UI commands](https://github.com/sharpninja/beets-man/wiki/UI-Command-Catalog) live under `BeetsMan.Desktop/Presentation` and use Microsoft's MVVM Toolkit (`CommunityToolkit.Mvvm`). Typed CQRS requests and results live in `BeetsMan.Desktop.Application`. Avalonia views bind to the Toolkit command properties in the last implementation stage.
+The [C4 workspace](https://github.com/sharpninja/beets-man/blob/bee53973931f8df435ea731557e875d5ddf1aae9/docs/architecture/workspace.dsl) identifies the desktop presentation, projection, scheduler, and CQRS components. ViewModels and [UI commands](https://github.com/sharpninja/beets-man/wiki/UI-Command-Catalog) live under `BeetsMan.Desktop/Presentation` and use Microsoft's MVVM Toolkit (`CommunityToolkit.Mvvm`). Typed CQRS requests and results live in `BeetsMan.Desktop.Application`. Avalonia views bind to the Toolkit command properties in the last implementation stage.
 
 ## Binding contract
 

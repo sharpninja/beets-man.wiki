@@ -8,7 +8,7 @@
 
 [Desktop LiteDB entities](https://github.com/sharpninja/beets-man/wiki/C4-Views#desktoplitedbentities) · [Host LiteDB entities](https://github.com/sharpninja/beets-man/wiki/C4-Views#hostlitedbentities)
 
-[Structurizr workspace](https://github.com/sharpninja/beets-man/blob/69347cd818dfb3e6ba4ce7a1f47fd746f86528ee/docs/architecture/workspace.dsl) is the canonical draft for system context, containers, desktop and host component views, deployment, and dynamic flows. Reconcile this file, diagram exports, code views, and decisions in each architectural change. Use the pinned `structurizr/structurizr:2026.09.19-noble` validator and exporter. The implementation gate must validate the DSL, regenerate exports in scratch space, and compare expected view keys and exported bytes. This is a Stage 0 design, so code names below describe intended boundaries.
+[Structurizr workspace](https://github.com/sharpninja/beets-man/blob/bee53973931f8df435ea731557e875d5ddf1aae9/docs/architecture/workspace.dsl) is the canonical draft for system context, containers, desktop and host component views, deployment, and dynamic flows. Reconcile this file, diagram exports, code views, and decisions in each architectural change. Use the pinned `structurizr/structurizr:2026.09.19-noble` validator and exporter. The implementation gate must validate the DSL, regenerate exports in scratch space, and compare expected view keys and exported bytes. This is a Stage 0 design, so code names below describe intended boundaries.
 
 ## Desktop code boundaries
 
