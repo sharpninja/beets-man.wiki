@@ -6,7 +6,23 @@
 
 ## .NET solution and planned project boundaries
 
-The solution contains the desktop application and adapter projects, the host application and versioned contracts, and separate unit and integration projects for both. `build.ps1` runs `Compile`, `Test`, `TestGroups`, and `MigrationIntegrationTests` through Nuke. `LibraryHostStartup` composes the HTTPS API, LiteDB store and transfer workers. The standalone host binds one configured HTTPS listener and reads its credentials and certificate from the launching user's OS stores. `DesktopStartup` is the headless lifecycle entry point for configuration, library and playback services. The desktop executable remains planned.
+The solution contains the desktop application and adapter projects, the host application and versioned contracts, and separate unit and integration projects for both. `build.ps1` runs `Compile`, `Test`, `TestGroups`, and `MigrationIntegrationTests` through Nuke. `LibraryHostStartup` composes the HTTPS API, LiteDB store and transfer workers. The standalone host binds one configured HTTPS listener and reads its credentials and certificate from the launching user's OS stores. `DesktopStartup` owns the lifecycle for configuration, library and playback services. The native Avalonia entry point uses it through `DesktopWindow`, which waits for an active workspace before replacing First Run with the Library. Standalone identities are derived from the normalized per-user configuration path so the local workspace uses the same identities after restart.
+
+### Connect a provisioned desktop
+
+Place `host-connection.json` next to the per-user `appsettings.json` to open an existing registered desktop. Use its provisioned identity, a trusted HTTPS host, and the OS credential reference. Include any shared folders that must reject a local configuration, database, or rolling-log path. Omit the descriptor to use a standalone profile.
+
+```json
+{
+  "endpoint": "https://music.example.net:8443/",
+  "libraryId": "c2320065-563c-4bf9-821f-9a82-4b3e3f4ee932",
+  "instanceId": "948e400e-ccf2-4eca-9942-ac125a92cd67",
+  "credentialReference": "studio-desktop",
+  "sharedRoots": []
+}
+```
+
+Use the OS credential lookup provisioned for that reference. The desktop keeps the existing media and replica handlers on the same registered endpoint and instance for the lifetime of the workspace.
 
 ```text
 BeetsMan.slnx

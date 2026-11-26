@@ -2,6 +2,10 @@
 
 Beets Man is a desktop music player and library manager designed around a beets library. The verified .NET 10 pre-UI checkpoint includes a runnable library host, desktop application services, CommunityToolkit.Mvvm ViewModels and commands, and audio adapters. The screen designs are available as reviewable wireframes.
 
+The native desktop launcher opens First Run and the Library Details grid. It can use a standalone local profile or an [existing host registration](docs/architecture/code-structure.md#connect-a-provisioned-desktop). Drag selected tracks into the inline playlist editor and move individual entries to change their order. A saved playlist can open in Queue, where you can control auto-save, or be dragged to Sync to stage the selected Android player's playlist file and any missing audio. The Library batch toggle keeps edits local while you review, commit, or revert the pending changes.
+
+The application services support these workflows.
+
 - Browse a local LiteDB catalog, edit playlists and queues, seek during playback, and opt in to resume a playlist after restart.
 - Batch library edits locally, review the staged changes, and commit them for peer synchronization or revert the batch.
 - Run guided imports with existing tags or an approved MusicBrainz match, edit track tags, and recover interrupted host jobs.
@@ -32,6 +36,12 @@ From the repository root with .NET 10 and PowerShell installed, compile the proj
 pwsh -NoProfile -NonInteractive -File ./build.ps1 Compile
 pwsh -NoProfile -NonInteractive -File ./build.ps1 Test
 pwsh -NoProfile -NonInteractive -File ./build.ps1 MigrationIntegrationTests
+```
+
+Launch the desktop on a machine with a graphical session.
+
+```powershell
+dotnet run --project src/BeetsMan.Desktop
 ```
 
 Configure the host's local storage, TLS listener, and OS credential references before starting it. The [library host configuration guide](docs/architecture/code-structure.md#standalone-host) documents the launch command and the Android and PC share settings. The [UI command catalog](docs/architecture/ui-commands.md) maps desktop commands to their CQRS requests and results.

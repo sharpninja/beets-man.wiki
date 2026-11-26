@@ -1,6 +1,6 @@
 # Beets Man v1 Stage 0
 
-This workspace contains the current requirements and design for Beets Man v1. The .NET projects include a runnable library host, typed desktop application boundaries, and a headless startup path for cached browsing and playback. The desktop executable and screens are planned. Asset Review approval applies to the individual wireframe states under review.
+This workspace contains the current requirements and design for Beets Man v1. The .NET projects include a runnable library host, typed desktop application boundaries, and an Avalonia desktop executable that opens First Run and the local Library. The [desktop screen tasks](#desktop-screen-tasks) define the remaining implementation and verification. Asset Review approval applies to the individual wireframe states under review.
 
 - [QBrain requirements payload and proposed mappings](requirements-candidate.json)
 - [Structurizr workspace and architecture decisions](../architecture/README.md)
@@ -34,6 +34,8 @@ After changing the shared Library grid, run `pwsh -NoProfile -NonInteractive -Fi
 
 The stage remains open until branch-specific coverage is accepted, the proposed architecture and versioned interfaces are locked, and the independent review and operator approval are obtained.
 
+Accept a criterion at the CQRS boundary when production handler evidence establishes its full behavior. A screen, dialog, or other visible behavior that the criterion explicitly requires still needs evidence from that surface. The separate desktop screen tasks continue to verify the approved Asset Review states.
+
 ## Implementation gate sequence
 
 Start with [C4 and CQRS interfaces](../architecture/cqrs.md). Define [ViewModels](../architecture/presentation.md) and [UI commands](../architecture/ui-commands.md) against those contracts next. Implement screens last, using the approved Asset Review states for screen acceptance. The [code structure](../architecture/code-structure.md) assigns the corresponding project and state boundaries.
@@ -49,6 +51,18 @@ Start with [C4 and CQRS interfaces](../architecture/cqrs.md). Define [ViewModels
 Tasks 1 through 3 cleared independent review `pre-ui-hv-20261126T084609` with 99% accuracy and 99% completeness each. Tasks 4 and 5 cleared review `pre-ui-hv-20261126T104724` with the same scores, and the regression check cleared Tasks 1 through 3. The pre-UI implementation checkpoint is complete. The [review readback](readback.md#independent-review-remediation) records the receipts and findings.
 
 For each slice, implement the named FR-only tests first. Use independent fakes and prove deliberate negative controls fail the expected assertions inside the green mock harness. Bind the same assertions to production. Use Nuke TestGroups after relevant edits and the full applicable gates at phase exit. Retain reports and paired review JSONL with the complete review in QBrain. A per-task and overall AGREE with at least 98% on both scores is required before marking work complete.
+
+### Desktop screen tasks
+
+Use the latest Asset Review decision per frame together with the [test inventory](../testing/ui/coverage.md). Exercise real Avalonia controls by automation ID with SharpNinja.Avalonia.RemoteControl and remote input disabled. Verify that each action changes the visible state of the actual view and sends the documented request through its existing Toolkit command. Run each scenario against a green mock harness with negative controls before binding it to production.
+
+1. First run, configuration repair, startup handoff, and diagnostics. Verify explicit defaults and path approval, recovery, restart behavior, redacted diagnostics, and the system wait pointer on the affected UI scope. Use STB01 and STB11 and trace to `FR-CONFIG-001` and `FR-DISPATCH-001`.
+2. Normal Library, playlists, and the shared player. Verify the Details grid, category navigation and search, cached availability, multi-selection, in-place playlist creation, drag and reorder, the queue, and the shared seek slider. Use STB02–STB04, STB12 and STB13 and trace to `FR-LIBRARY-001`, `FR-PLAYER-001` and `FR-DISPATCH-001`.
+3. Local batch review and the Sync list. Verify review, commit, revert, saved-playlist drops, existing audio exclusion, layout format, preview, publication, and Android arrival. Use STB10, STB21 and the batch storyboards and trace to `FR-LIBRARY-002`, `FR-FILESYNC-001` and `FR-RECORDS-001`. Verify preservation of the active playlist draft while Sync opens.
+4. Player presentations, external engines, and extensions. Verify the approved mode changes and shared playback, mixer and equalizer, capability changes, CLI switch confirmation, and extension trust, contribution and recovery. Use STB04–STB06 and the related recovery storyboards and trace to `FR-PLAYER-001`, `FR-CLI-001`, and `FR-PLUGINS-001`.
+5. Settings, host library and registered peers. Verify effective preferences, opt-in playback resume and shortcuts, guided imports and recovery, catalog maintenance, and registration and conflict feedback. Use STB07–STB09 and each related settings, host, and replication path in the inventory. Trace to `FR-SETTINGS-001`, `FR-PLAYER-001`, `FR-BEETS-001` and `FR-RECORDS-001`.
+
+At the screen phase exit, use the normal application entry point on Linux and on Windows with Linux-built artifacts. Include the applicable Nuke unit and integration TRXs, automation results, visible-state captures, and the approved source frames in the independent review. Supply the tested revision and commands so the reviewer can judge the results from retained evidence. Record each task verdict and the overall verdict in QBrain before checking off the screen phase.
 
 ### Windows validation from Linux-built binaries
 
