@@ -1,14 +1,14 @@
 # Beets Man architecture
 
-[Exported C4 views](https://github.com/sharpninja/beets-man/wiki/C4-Views)
+[Exported C4 views](views.md)
 
-[CQRS application interfaces](https://github.com/sharpninja/beets-man/wiki/CQRS-Interfaces) · [LiteDB repository design](https://github.com/sharpninja/beets-man/wiki/LiteDB-Repositories) · [Code structure and implementation order](https://github.com/sharpninja/beets-man/wiki/Code-Structure)
+[CQRS application interfaces](cqrs.md) · [LiteDB repository design](persistence.md) · [Code structure and implementation order](code-structure.md)
 
-[ViewModel contracts](https://github.com/sharpninja/beets-man/wiki/ViewModels-and-Presentation) · [UI command catalog](https://github.com/sharpninja/beets-man/wiki/UI-Command-Catalog)
+[ViewModel contracts](presentation.md) · [UI command catalog](ui-commands.md)
 
-[Desktop LiteDB entities](https://github.com/sharpninja/beets-man/wiki/C4-Views#desktoplitedbentities) · [Host LiteDB entities](https://github.com/sharpninja/beets-man/wiki/C4-Views#hostlitedbentities)
+[Desktop LiteDB entities](views.md#desktoplitedbentities) · [Host LiteDB entities](views.md#hostlitedbentities)
 
-[Structurizr workspace](https://github.com/sharpninja/beets-man/blob/bee53973931f8df435ea731557e875d5ddf1aae9/docs/architecture/workspace.dsl) is the canonical draft for system context, containers, desktop and host component views, deployment, and dynamic flows. Reconcile this file, diagram exports, code views, and decisions in each architectural change. Use the pinned `structurizr/structurizr:2026.09.19-noble` validator and exporter. The implementation gate must validate the DSL, regenerate exports in scratch space, and compare expected view keys and exported bytes. This is a Stage 0 design, so code names below describe intended boundaries.
+[Structurizr workspace](workspace.dsl) is the canonical draft for system context, containers, desktop and host component views, deployment, and dynamic flows. Reconcile this file, diagram exports, code views, and decisions in each architectural change. Use the pinned `structurizr/structurizr:2026.09.19-noble` validator and exporter. The implementation gate must validate the DSL, regenerate exports in scratch space, and compare expected view keys and exported bytes. This is a Stage 0 design, so code names below describe intended boundaries.
 
 ## Desktop code boundaries
 

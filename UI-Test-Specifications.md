@@ -1,6 +1,12 @@
 # Stage 0 test specifications
 
-Candidate mapping and test specifications. See [Stage 0 status](https://github.com/sharpninja/beets-man/wiki/Stage-Zero) for QBrain and review evidence. The first isolated presentation gate exercises independent mock fixtures and deliberate negative controls. macOS is an authored-only validation lane.
+Candidate mapping and test specifications. See [Stage 0 status](../../stage-0/README.md) for QBrain and review evidence. The first isolated presentation gate exercises independent mock fixtures and deliberate negative controls. macOS is an authored-only validation lane.
+
+## Desktop UI automation
+
+Use [SharpNinja.Avalonia.RemoteControl](https://github.com/sharpninja/Avalonia.RemoteControl) from the desktop integration tests. Find each control by its Avalonia `AutomationId` in the current tree snapshot, then use the returned node ID for `InvokeClick` or another supported control action. Assert the resulting command effect and the updated control state. Keep raw keyboard and mouse forwarding disabled. The test host listens on an ephemeral loopback port and requires a fresh bearer token for each run.
+
+Run the driver smoke test with `./build.ps1 TestGroups --test-groups 'BeetsMan.Desktop.IntegrationTests:RemoteControlIntegrationTests' --test-run-id remotecontrol-smoke`. It uses `Avalonia.Headless` and a fixture window. For tests that require X11 on Wayland, check both `/tmp/.X11-unix/X177` and `/tmp/.X177-lock` before choosing `:177`, or choose another unused number. Use `xvfb-run -n 177` with that checked number so `DISPLAY` is scoped to the run.
 
 ## TEST-CONFIG-001 · Configure this desktop
 
@@ -14,7 +20,7 @@ Candidate mapping and test specifications. See [Stage 0 status](https://github.c
 - Timing: await the typed outcome or run the queued dispatcher callback; use a controllable clock for time-dependent cases.
 - Negative control: replace the relevant fake response with an incorrect outcome and require this case's assertion to reject it.
 - Integration `TEST-CONFIG-002`: Run first launch and restart against disposable directories. Inspect actual JSON, real LiteDB, and rolling app and worker log files. Clean up only case-owned files, workers, and shares.
-- [Storyboard paths](https://github.com/sharpninja/beets-man/wiki/UI-Coverage-Inventory#stb01-configure-this-desktop)
+- [Storyboard paths](coverage.md#stb01-configure-this-desktop)
 
 ## TEST-DISPATCH-001 · Execute a desktop action
 
@@ -24,11 +30,12 @@ Candidate mapping and test specifications. See [Stage 0 status](https://github.c
   - `DISPATCHAcceptanceTests.Routing_MatchesContract` (`FR-DISPATCH-001#ac-routing`): Each app action submits exactly one typed Unit of Work to its handler; real validation failures and cancellation produce a typed result.
   - `DISPATCHAcceptanceTests.Update_MatchesContract` (`FR-DISPATCH-001#ac-update`): A result does not change bound UI state until a dispatcher callback applies it; a stale result cannot replace a newer view.
   - `DISPATCHAcceptanceTests.Responsive_MatchesContract` (`FR-DISPATCH-001#ac-responsive`): A long import does not block commands for UI navigation. Commands writing the same state do not expose partially applied changes.
-  - Planned logical blocking test (`FR-DISPATCH-001#ac-wait-pointer`): Hold startup on a controlled operation, verify the owning scope requests the system wait pointer, and verify that completion, failure, cancellation, and owner replacement clear the override. Independent background work keeps the scope interactive.
+  - `DISPATCHAcceptanceTests.WaitPointer_MatchesContract` and `ScopeReplacement_DropsOutstandingProjection` (`FR-DISPATCH-001#ac-wait-pointer`): A pending startup command blocks its owner. Success, failure, cancellation, and owner replacement clear the flag.
 - Timing: await the typed outcome or run the queued dispatcher callback; use a controllable clock for time-dependent cases.
 - Negative control: replace the relevant fake response with an incorrect outcome and require this case's assertion to reject it.
 - Integration `TEST-DISPATCH-002`: Exercise an actual Avalonia window, dispatcher, focus, modal draft and bound collection changes with background callbacks. Clean up only case-owned files, workers, and shares.
-- [Storyboard paths](https://github.com/sharpninja/beets-man/wiki/UI-Coverage-Inventory#stb02-execute-a-desktop-action)
+- `RemoteControlIntegrationTests.BlockingCommandOwnsWaitCursor` (`FR-DISPATCH-001#ac-wait-pointer`): The headless fixture binds the bootstrap ViewModel to the standard Avalonia wait cursor. RemoteControl can still invoke a separate control while startup is pending. Success, failure, cancellation, and owner replacement each restore the default cursor.
+- [Storyboard paths](coverage.md#stb02-execute-a-desktop-action)
 
 ## TEST-LIBRARY-001 · Browse the music catalog
 
@@ -40,7 +47,7 @@ Candidate mapping and test specifications. See [Stage 0 status](https://github.c
 - Timing: await the typed outcome or run the queued dispatcher callback; use a controllable clock for time-dependent cases.
 - Negative control: replace the relevant fake response with an incorrect outcome and require this case's assertion to reject it.
 - Integration `TEST-LIBRARY-002`: Open a real LiteDB cache and resolve tracks against a prepared local music tree while disconnected. Clean up only case-owned files, workers, and shares.
-- [Storyboard paths](https://github.com/sharpninja/beets-man/wiki/UI-Coverage-Inventory#stb03-browse-the-music-catalog)
+- [Storyboard paths](coverage.md#stb03-browse-the-music-catalog)
 
 ## TEST-PLAYER-001 · Play and mix music
 
@@ -55,7 +62,7 @@ Candidate mapping and test specifications. See [Stage 0 status](https://github.c
 - Timing: await the typed outcome or run the queued dispatcher callback; use a controllable clock for time-dependent cases.
 - Negative control: replace the relevant fake response with an incorrect outcome and require this case's assertion to reject it.
 - Integration `TEST-PLAYER-002`: Verify SoundFlow native output by codec, mixer and EQ response, physical output and window transitions. Clean up only case-owned files, workers, and shares.
-- [Storyboard paths](https://github.com/sharpninja/beets-man/wiki/UI-Coverage-Inventory#stb04-play-and-mix-music)
+- [Storyboard paths](coverage.md#stb04-play-and-mix-music)
 
 ## TEST-CLI-001 · Use an external playback strategy
 
@@ -67,7 +74,7 @@ Candidate mapping and test specifications. See [Stage 0 status](https://github.c
 - Timing: await the typed outcome or run the queued dispatcher callback; use a controllable clock for time-dependent cases.
 - Negative control: replace the relevant fake response with an incorrect outcome and require this case's assertion to reject it.
 - Integration `TEST-CLI-002`: Use fixture executables with spaced arguments, timeout, process exit, request/reply and malformed records in both invocation modes. Clean up only case-owned files, workers, and shares.
-- [Storyboard paths](https://github.com/sharpninja/beets-man/wiki/UI-Coverage-Inventory#stb05-use-an-external-playback-strategy)
+- [Storyboard paths](coverage.md#stb05-use-an-external-playback-strategy)
 
 ## TEST-PLUGINS-001 · Install and run extensions
 
@@ -80,7 +87,7 @@ Candidate mapping and test specifications. See [Stage 0 status](https://github.c
 - Timing: await the typed outcome or run the queued dispatcher callback; use a controllable clock for time-dependent cases.
 - Negative control: replace the relevant fake response with an incorrect outcome and require this case's assertion to reject it.
 - Integration `TEST-PLUGINS-002`: Run real workers and send valid/invalid IPC; kill a worker during playback. Inspect categorized logs and recovery startup. Clean up only case-owned files, workers, and shares.
-- [Storyboard paths](https://github.com/sharpninja/beets-man/wiki/UI-Coverage-Inventory#stb06-install-and-run-extensions)
+- [Storyboard paths](coverage.md#stb06-install-and-run-extensions)
 
 ## TEST-SETTINGS-001 · Set shared and local preferences
 
@@ -93,7 +100,7 @@ Candidate mapping and test specifications. See [Stage 0 status](https://github.c
 - Timing: await the typed outcome or run the queued dispatcher callback; use a controllable clock for time-dependent cases.
 - Negative control: replace the relevant fake response with an incorrect outcome and require this case's assertion to reject it.
 - Integration `TEST-SETTINGS-002`: Propagate defaults between running desktops and exercise OS-level hotkey registrations and conflicts. Clean up only case-owned files, workers, and shares.
-- [Storyboard paths](https://github.com/sharpninja/beets-man/wiki/UI-Coverage-Inventory#stb07-set-shared-and-local-preferences)
+- [Storyboard paths](coverage.md#stb07-set-shared-and-local-preferences)
 
 ## TEST-BEETS-001 · Manage the host music library
 
@@ -107,7 +114,7 @@ Candidate mapping and test specifications. See [Stage 0 status](https://github.c
 - Timing: await the typed outcome or run the queued dispatcher callback; use a controllable clock for time-dependent cases.
 - Negative control: replace the relevant fake response with an incorrect outcome and require this case's assertion to reject it.
 - Integration `TEST-BEETS-002`: Use real beets and a disposable library, inspect staged bytes, tags, filenames, catalog revisions and partial job recovery. Clean up only case-owned files, workers, and shares.
-- [Storyboard paths](https://github.com/sharpninja/beets-man/wiki/UI-Coverage-Inventory#stb08-manage-the-host-music-library)
+- [Storyboard paths](coverage.md#stb08-manage-the-host-music-library)
 
 ## TEST-RECORDS-001 · Sync catalog, listening records and defaults
 
@@ -122,8 +129,8 @@ Candidate mapping and test specifications. See [Stage 0 status](https://github.c
 - Timing: await the typed outcome or run the queued dispatcher callback; use a controllable clock for time-dependent cases.
 - Negative control: replace the relevant fake response with an incorrect outcome and require this case's assertion to reject it.
 - Integration `TEST-RECORDS-002`: Restart live host and replicas around commit and acknowledgment, revoke an instance, and prove catch-up after expiry. Clean up only case-owned files, workers, and shares.
-- Planned persistence verification in `TEST-RECORDS-002` covers rollback across LiteDB collections, receipt lookup after reopening, atomic page/checkpoint writes, and C4-to-collection coverage. [Repository design](https://github.com/sharpninja/beets-man/wiki/LiteDB-Repositories#verification-seams)
-- [Storyboard paths](https://github.com/sharpninja/beets-man/wiki/UI-Coverage-Inventory#stb09-sync-catalog-listening-records-and-defaults)
+- Planned persistence verification in `TEST-RECORDS-002` covers rollback across LiteDB collections, receipt lookup after reopening, atomic page/checkpoint writes, and C4-to-collection coverage. [Repository design](../../architecture/persistence.md#verification-seams)
+- [Storyboard paths](coverage.md#stb09-sync-catalog-listening-records-and-defaults)
 
 ## TEST-FILESYNC-001 · Mirror media to PCs and Android
 
@@ -138,4 +145,4 @@ Candidate mapping and test specifications. See [Stage 0 status](https://github.c
 - Timing: await the typed outcome or run the queued dispatcher callback; use a controllable clock for time-dependent cases.
 - Negative control: replace the relevant fake response with an incorrect outcome and require this case's assertion to reject it.
 - Integration `TEST-FILESYNC-002`: Use two PC replicas and physical Android with Syncthing-Fork and Musicolet. Verify arrival from all modes, share isolation, playlist order, restart recovery and deletion propagation. Clean up only case-owned files, workers, and shares.
-- [Storyboard paths](https://github.com/sharpninja/beets-man/wiki/UI-Coverage-Inventory#stb10-mirror-media-to-pcs-and-android)
+- [Storyboard paths](coverage.md#stb10-mirror-media-to-pcs-and-android)
