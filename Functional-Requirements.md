@@ -68,6 +68,16 @@ Scope: layer-1+
 - [x] Reverting a pending batch restores all changes in that batch on the originating desktop and propagates none of them to peers. (evidence: Production handler evidence on LAB-OMARCHY and PAYTON-LEGION2. Cases: ImportCopiesStayPrivateAcrossRestartAndAreReleasedOnRevert, LocalMaintenanceProjectsTheWorkingCatalogUntilReverted, RegisteredDesktopSharesTheBatchGateForPlaylistsAndQueueAutoSave, TagAndNamedPlaylistCommandsStayLocalAndTheirEffectsRevert. TRX: TestResults/linux-pre-ui-20261126T104044/integration/BeetsMan.Desktop.IntegrationTests/BeetsMan.Desktop.IntegrationTests.trx, TestResults/linux-pre-ui-20261126T104044/integration/BeetsMan.Host.IntegrationTests/BeetsMan.Host.IntegrationTests.trx, TestResults/windows-pre-ui-20261126T104101/integration/BeetsMan.Desktop.IntegrationTests/BeetsMan.Desktop.IntegrationTests.trx, TestResults/windows-pre-ui-20261126T104101/integration/BeetsMan.Host.IntegrationTests/BeetsMan.Host.IntegrationTests.trx. Independent pre-UI pre-ui-hv-20261126T104724 AGREE 99/99.)
 - [ ] Turning batch mode off with pending edits requires the user to resolve the batch through commit or revert. Closing the review leaves the pending batch intact.
 
+## FR-LIBRARY-003 Fit, group and rate tracks in grids
+
+Desktop users can fit and read grid columns, group track views, and update track ratings directly.
+Scope: layer-1+
+**Acceptance Criteria:**
+- [ ] Double-clicking a column divider fits the column to its heading and loaded values. Text wraps and rows grow when a column is narrowed. Sorting and manual resize stay available.
+- [ ] The Library track grids and Queue offer None, Artist, Album, Genre and Year. Grouping applies across filtered catalog pages and keeps track and queue-occurrence identity. It does not change playback order or saved playlist order.
+- [ ] Users can set or clear a 1 to 5 star rating directly in the track grid. The accepted value survives restart and remains distinct from favorites. Failed and stale edits retain the last accepted value and show an actionable error.
+- [ ] With library batch mode enabled, star edits are local, appear in review, and can be reverted. The host and peers receive a rating only after approved commit. Standalone rating changes stay local.
+
 ## FR-PLAYER-001 Play and mix music
 
 Listener can play and mix music. Cue two local tracks. Play and blend them; switch presentation. Observe continuity and return from fullscreen.
@@ -107,4 +117,15 @@ Scope: layer-1+
 - [x] An explicit local override wins over a shared default, which wins over a built-in default. Clearing the override restores inheritance. (evidence: Production handler evidence on LAB-OMARCHY and PAYTON-LEGION2. Cases: SETTINGSAcceptanceTests.Precedence_MatchesContract. TRX: TestResults/linux-pre-ui-20261126T104044/integration/BeetsMan.Desktop.IntegrationTests/BeetsMan.Desktop.IntegrationTests.trx, TestResults/windows-pre-ui-20261126T104101/integration/BeetsMan.Desktop.IntegrationTests/BeetsMan.Desktop.IntegrationTests.trx. Independent pre-UI pre-ui-hv-20261126T104724 AGREE 99/99.)
 - [x] Offline operation uses the last valid shared defaults. Invalid values are rejected; credentials, local paths, plugin trust and OS registration stay local. (evidence: Production handler evidence on LAB-OMARCHY and PAYTON-LEGION2. Cases: Host.IntegrationTests.RECORDSAcceptanceTests.Replicate_MatchesContract, SETTINGSAcceptanceTests.Availability_MatchesContract. TRX: TestResults/linux-pre-ui-20261126T104044/integration/BeetsMan.Desktop.IntegrationTests/BeetsMan.Desktop.IntegrationTests.trx, TestResults/linux-pre-ui-20261126T104044/integration/BeetsMan.Host.IntegrationTests/BeetsMan.Host.IntegrationTests.trx, TestResults/windows-pre-ui-20261126T104101/integration/BeetsMan.Desktop.IntegrationTests/BeetsMan.Desktop.IntegrationTests.trx, TestResults/windows-pre-ui-20261126T104101/integration/BeetsMan.Host.IntegrationTests/BeetsMan.Host.IntegrationTests.trx. Independent pre-UI pre-ui-hv-20261126T104724 AGREE 99/99.)
 - [ ] Contextual key mappings identify conflicts. Opt-in system playback shortcuts report OS denial and leave in-app mappings usable.
+- [ ] Appearance offers Minimal, Normal and Spacious UI whitespace on this desktop. Normal preserves the default spacing for existing and new catalogs. Applying a choice updates the spacing of the desktop UI, including open screens and dialogs, and retains it after restart. The setting works with or without a connected host. A failed save leaves the last applied spacing visible and presents a recoverable error.
+- [ ] The Settings workspace follows Windows 11 and Windows App SDK settings patterns. Users navigate the existing categories and read related options in one scrolling column of grouped settings cards. At narrow widths, users can reach the same categories and settings without clipped controls. Existing settings actions stay available according to their current connection and permission rules.
+
+## FR-STARTUP-001 Open a branded desktop and discover local music
+
+Standard desktop startup presents Beets Man branding, readable setup and the current local music catalog.
+Scope: layer-1+
+**Acceptance Criteria:**
+- [ ] Desktop launch uses Beets Man icons, shows a branded startup view with a clickable repository URL, and proceeds to setup, repair or the workspace when startup completes.
+- [ ] Standalone startup indexes supported audio from the configured Music folder into the local catalog; restart preserves track IDs and existing data, and scanning never modifies the media.
+- [ ] Setup buttons are readable in normal, hovered and pressed states in light and dark desktop themes.
 
