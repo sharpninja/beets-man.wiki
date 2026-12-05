@@ -61,7 +61,7 @@ FR-DESKTOPNAV-001#ac-capture-owns-keys -> ShortcutCaptureOwnsInput. Ordinary and
 FR-DESKTOPNAV-001#ac-latest-navigation -> RapidNavigationKeepsLatestResult. Rapid navigation, late reads, and recoverable query failures keep the process running and preserve the latest requested view. Failures appear in the scoped feedback and ILogger.
 
 **Acceptance Criteria:**
-- [ ] Every referenced functional criterion has mock-first coverage with negative controls and an equivalent production-bound result.
+- [x] Every referenced functional criterion has mock-first coverage with negative controls and an equivalent production-bound result. (evidence: Slice implementation-exit HV AGREE 99/100 at 6b65b6599095affb2e81beed59df06989005d473. Exact criterion and native test readback in .worktrees/beets-implementation/docs/receipts/hv/20261205T024922-beets-man-slice-002-implementation-exit-r09.verdict.md.)
 
 
 ## TEST-DISPATCH
@@ -177,7 +177,7 @@ FR-MUSICGRID-001#ac-rating -> MusicGridSharedBehaviors. Pointer and keyboard can
 FR-MUSICGRID-001#ac-rating-batch -> TrackRatingBatch_MatchesContract. Batch mode stages ratings locally for review and revert. A peer sees a rating only after approved commit, and standalone changes remain local.
 
 **Acceptance Criteria:**
-- [ ] Every referenced functional criterion has mock-first coverage with negative controls and an equivalent production-bound result.
+- [x] Every referenced functional criterion has mock-first coverage with negative controls and an equivalent production-bound result. (evidence: Slice implementation-exit HV AGREE 99/100 at 6b65b6599095affb2e81beed59df06989005d473. Exact criterion and native test readback in .worktrees/beets-implementation/docs/receipts/hv/20261205T024922-beets-man-slice-002-implementation-exit-r09.verdict.md.)
 
 
 ## TEST-MUSICVIDEO
@@ -362,4 +362,4 @@ FR-UNATTENDED-001#ac-no-prompt -> UnattendedWindowsTestSelection. Default Window
 FR-UNATTENDED-001#ac-explicit-lan-lane -> UnattendedWindowsTestSelection. The prepared opt-in network lane still validates discovery and listeners, and test code leaves firewall configuration unchanged.
 
 **Acceptance Criteria:**
-- [ ] Every referenced functional criterion has mock-first coverage with negative controls and an equivalent production-bound result.
+- [x] Every referenced functional criterion has mock-first coverage with negative controls and an equivalent production-bound result. (evidence: Slice implementation-exit HV AGREE 99/100 at 6b65b6599095affb2e81beed59df06989005d473. Exact criterion and native test readback in .worktrees/beets-implementation/docs/receipts/hv/20261205T024922-beets-man-slice-002-implementation-exit-r09.verdict.md.)

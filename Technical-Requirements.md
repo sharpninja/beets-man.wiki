@@ -28,7 +28,7 @@ Scope: layer-1+
 **Status:** pending
 Scope: observations+
 **Acceptance Criteria:**
-- [ ] Shortcut capture owns key handling and suppresses application shortcuts. A single cancellable navigation command applies only the latest accepted request on the Avalonia dispatcher and reports recoverable failures through ILogger.
+- [x] Shortcut capture owns key handling and suppresses application shortcuts. A single cancellable navigation command applies only the latest accepted request on the Avalonia dispatcher and reports recoverable failures through ILogger. (evidence: Slice implementation-exit HV AGREE 99/100 at 6b65b6599095affb2e81beed59df06989005d473. Exact criterion and native test readback in .worktrees/beets-implementation/docs/receipts/hv/20261205T024922-beets-man-slice-002-implementation-exit-r09.verdict.md.)
 
 ## TR-DISPATCH-ARCH-001
 
@@ -90,7 +90,7 @@ Scope: observations+
 **Status:** pending
 Scope: observations+
 **Acceptance Criteria:**
-- [ ] One Avalonia music-grid control binds the result and commands for Library, Search, playlists, and all Queue surfaces. A stable result identity supports virtual range reads and complete-result selection. The grid has no page cursor or page action.
+- [x] One Avalonia music-grid control binds the result and commands for Library, Search, playlists, and all Queue surfaces. A stable result identity supports virtual range reads and complete-result selection. The grid has no page cursor or page action. (evidence: Slice implementation-exit HV AGREE 99/100 at 6b65b6599095affb2e81beed59df06989005d473. Exact criterion and native test readback in .worktrees/beets-implementation/docs/receipts/hv/20261205T024922-beets-man-slice-002-implementation-exit-r09.verdict.md.)
 
 ## TR-MUSICVIDEO-ARCH-001
 
@@ -194,5 +194,5 @@ Scope: observations+
 **Status:** pending
 Scope: observations+
 **Acceptance Criteria:**
-- [ ] Nuke excludes NetworkIntegration from default lanes unless BEETSMAN_TEST_NETWORK=1. The lab prepares firewall access outside tests and runs the multicast and listener lane explicitly.
+- [x] Nuke excludes NetworkIntegration from default lanes unless BEETSMAN_TEST_NETWORK=1. The lab prepares firewall access outside tests and runs the multicast and listener lane explicitly. (evidence: Slice implementation-exit HV AGREE 99/100 at 6b65b6599095affb2e81beed59df06989005d473. Exact criterion and native test readback in .worktrees/beets-implementation/docs/receipts/hv/20261205T024922-beets-man-slice-002-implementation-exit-r09.verdict.md.)
 

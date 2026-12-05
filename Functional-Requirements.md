@@ -33,9 +33,9 @@ Scope: layer-1+
 Capture shortcuts and navigate safely during concurrent reads.
 Scope: observations+
 **Acceptance Criteria:**
-- [ ] Settings offers a visible Assign action for the selected shortcut row, brings focus into capture, and supports save and cancel.
-- [ ] Ordinary and modified application shortcuts are suspended during capture and resume afterward. Cancel, conflict, or OS denial preserves accepted mappings.
-- [ ] Rapid navigation, late reads, and recoverable query failures keep the process running and preserve the latest requested view. Failures appear in the scoped feedback and ILogger.
+- [x] Settings offers a visible Assign action for the selected shortcut row, brings focus into capture, and supports save and cancel. (evidence: Slice implementation-exit HV AGREE 99/100 at 6b65b6599095affb2e81beed59df06989005d473. Exact criterion and native test readback in .worktrees/beets-implementation/docs/receipts/hv/20261205T024922-beets-man-slice-002-implementation-exit-r09.verdict.md.)
+- [x] Ordinary and modified application shortcuts are suspended during capture and resume afterward. Cancel, conflict, or OS denial preserves accepted mappings. (evidence: Slice implementation-exit HV AGREE 99/100 at 6b65b6599095affb2e81beed59df06989005d473. Exact criterion and native test readback in .worktrees/beets-implementation/docs/receipts/hv/20261205T024922-beets-man-slice-002-implementation-exit-r09.verdict.md.)
+- [x] Rapid navigation, late reads, and recoverable query failures keep the process running and preserve the latest requested view. Failures appear in the scoped feedback and ILogger. (evidence: Slice implementation-exit HV AGREE 99/100 at 6b65b6599095affb2e81beed59df06989005d473. Exact criterion and native test readback in .worktrees/beets-implementation/docs/receipts/hv/20261205T024922-beets-man-slice-002-implementation-exit-r09.verdict.md.)
 
 ## FR-DISPATCH-001 Execute a desktop action
 
@@ -117,12 +117,12 @@ Scope: observations+
 Browse and act on music in one continuous grid.
 Scope: observations+
 **Acceptance Criteria:**
-- [ ] Library, Search, playlists, and Queue present a single continuously scrollable result with no page actions. The listener can reach the last matching item beyond the old page limit.
-- [ ] Library, Search, saved and editable playlists, and all Queue layouts use the same grid control for sorting, manual resizing, double-click divider fit to heading and measured values, text wrapping with taller rows, selection, activation, ratings where enabled, and drag or reorder where enabled. Minimum column width follows font and spacing.
-- [ ] Library navigation groups the complete filtered result by Artist, Album, Genre, or Year, with missing values under Unknown. The ungrouped Library view remains available. The Library toolbar has no group picker. Queue grouping is independent. Playback and saved playlist order are preserved.
-- [ ] Clicking a group header selects all its matching members, including unrealized rows. Dragging the header carries those exact rows in display order, preserving repeated occurrences.
-- [ ] Pointer and keyboard can set a one-to-five-star rating or clear the exact track rating. Accepted values survive restart. A failed or stale change preserves the accepted rating and exposes recovery. Ratings remain distinct from favorites and preserve media bytes.
-- [ ] Batch mode stages ratings locally for review and revert. A peer sees a rating only after approved commit, and standalone changes remain local.
+- [x] Library, Search, playlists, and Queue present a single continuously scrollable result with no page actions. The listener can reach the last matching item beyond the old page limit. (evidence: Slice implementation-exit HV AGREE 99/100 at 6b65b6599095affb2e81beed59df06989005d473. Exact criterion and native test readback in .worktrees/beets-implementation/docs/receipts/hv/20261205T024922-beets-man-slice-002-implementation-exit-r09.verdict.md.)
+- [x] Library, Search, saved and editable playlists, and all Queue layouts use the same grid control for sorting, manual resizing, double-click divider fit to heading and measured values, text wrapping with taller rows, selection, activation, ratings where enabled, and drag or reorder where enabled. Minimum column width follows font and spacing. (evidence: Slice implementation-exit HV AGREE 99/100 at 6b65b6599095affb2e81beed59df06989005d473. Exact criterion and native test readback in .worktrees/beets-implementation/docs/receipts/hv/20261205T024922-beets-man-slice-002-implementation-exit-r09.verdict.md.)
+- [x] Library navigation groups the complete filtered result by Artist, Album, Genre, or Year, with missing values under Unknown. The ungrouped Library view remains available. The Library toolbar has no group picker. Queue grouping is independent. Playback and saved playlist order are preserved. (evidence: Slice implementation-exit HV AGREE 99/100 at 6b65b6599095affb2e81beed59df06989005d473. Exact criterion and native test readback in .worktrees/beets-implementation/docs/receipts/hv/20261205T024922-beets-man-slice-002-implementation-exit-r09.verdict.md.)
+- [x] Clicking a group header selects all its matching members, including unrealized rows. Dragging the header carries those exact rows in display order, preserving repeated occurrences. (evidence: Slice implementation-exit HV AGREE 99/100 at 6b65b6599095affb2e81beed59df06989005d473. Exact criterion and native test readback in .worktrees/beets-implementation/docs/receipts/hv/20261205T024922-beets-man-slice-002-implementation-exit-r09.verdict.md.)
+- [x] Pointer and keyboard can set a one-to-five-star rating or clear the exact track rating. Accepted values survive restart. A failed or stale change preserves the accepted rating and exposes recovery. Ratings remain distinct from favorites and preserve media bytes. (evidence: Slice implementation-exit HV AGREE 99/100 at 6b65b6599095affb2e81beed59df06989005d473. Exact criterion and native test readback in .worktrees/beets-implementation/docs/receipts/hv/20261205T024922-beets-man-slice-002-implementation-exit-r09.verdict.md.)
+- [x] Batch mode stages ratings locally for review and revert. A peer sees a rating only after approved commit, and standalone changes remain local. (evidence: Slice implementation-exit HV AGREE 99/100 at 6b65b6599095affb2e81beed59df06989005d473. Exact criterion and native test readback in .worktrees/beets-implementation/docs/receipts/hv/20261205T024922-beets-man-slice-002-implementation-exit-r09.verdict.md.)
 
 ## FR-MUSICVIDEO-001 Play a matching YouTube video in the Now Playing extension
 
@@ -247,6 +247,6 @@ Scope: observations+
 Run default Windows unit and integration gates unattended.
 Scope: observations+
 **Acceptance Criteria:**
-- [ ] Default Windows unit and integration gates finish unattended without a Firewall or elevation prompt.
-- [ ] The prepared opt-in network lane still validates discovery and listeners, and test code leaves firewall configuration unchanged.
+- [x] Default Windows unit and integration gates finish unattended without a Firewall or elevation prompt. (evidence: Slice implementation-exit HV AGREE 99/100 at 6b65b6599095affb2e81beed59df06989005d473. Exact criterion and native test readback in .worktrees/beets-implementation/docs/receipts/hv/20261205T024922-beets-man-slice-002-implementation-exit-r09.verdict.md.)
+- [x] The prepared opt-in network lane still validates discovery and listeners, and test code leaves firewall configuration unchanged. (evidence: Slice implementation-exit HV AGREE 99/100 at 6b65b6599095affb2e81beed59df06989005d473. Exact criterion and native test readback in .worktrees/beets-implementation/docs/receipts/hv/20261205T024922-beets-man-slice-002-implementation-exit-r09.verdict.md.)
 
