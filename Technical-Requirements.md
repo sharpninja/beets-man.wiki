@@ -72,7 +72,7 @@ Scope: layer-1..layer-1
 **Status:** pending
 Scope: observations+
 **Acceptance Criteria:**
-- [ ] An approved beets API adapter owns metadata-only native item and album creation and replicated writes. Complete enrollment binds explicit library terms. A LiteDB apply journal and stable identity map coordinate durable native readback and checkpoints. No direct SQLite writes or new Python tooling.
+- [ ] An approved beets API adapter owns metadata-only native item and album creation and replicated writes. Complete enrollment binds explicit library terms. A LiteDB apply journal and stable identity map coordinate durable native readback and checkpoints. No direct SQLite writes or new Python tooling. (evidence: Slice 003 implementation-exit HV row 15 FAIL, findings F01, F02. The actual beets adapter creates and reads stock models. Its explicit SQL calls control transactions, and writes use the stock model API. The Registered Host approval binds a logical key while recovery uses current configured paths and leaves the final authority-to-effect boundary open. Verdict: /mnt/dev/beets-man-slice-003-external/slice-003-implementation-20261205T231117-complete/verdict.json.)
 
 ## TR-MEDIAWORKFLOW-ARCH-001
 
@@ -90,7 +90,7 @@ Scope: observations+
 **Status:** pending
 Scope: observations+
 **Acceptance Criteria:**
-- [x] One Avalonia music-grid control binds the result and commands for Library, Search, playlists, and all Queue surfaces. A stable result identity supports virtual range reads and complete-result selection. The grid has no page cursor or page action. (evidence: Slice implementation-exit HV AGREE 99/100 at 6b65b6599095affb2e81beed59df06989005d473. Exact criterion and native test readback in .worktrees/beets-implementation/docs/receipts/hv/20261205T024922-beets-man-slice-002-implementation-exit-r09.verdict.md.)
+- [ ] One Avalonia music-grid control binds the result and commands for Library, Search, playlists, and all Queue surfaces. A stable result identity supports virtual range reads and complete-result selection. The grid has no page cursor or page action. (evidence: Slice 003 I03/F15 FAIL (inherited regression evidence). The changed native result identity, range and complete-result selection ownership lack reviewed production binding. Verdict: /mnt/dev/beets-man-slice-003-external/slice-003-implementation-20261205T231117-complete/verdict.json. Previous evidence: Slice implementation-exit HV AGREE 99/100 at 6b65b6599095affb2e81beed59df06989005d473. Exact criterion and native test readback in .worktrees/beets-implementation/docs/receipts/hv/20261205T024922-beets-man-slice-002-implementation-exit-r09.verdict.md.)
 
 ## TR-MUSICVIDEO-ARCH-001
 
@@ -117,7 +117,7 @@ Scope: observations+
 **Status:** pending
 Scope: layer-1..layer-1
 **Acceptance Criteria:**
-- [ ] Discovery remains separate from authority. Record effects, conflict receipts and checkpoints share the local database transaction. Audio uses verified staging and a recoverable publish journal under a validated receiving root. No peer opens the other desktop database.
+- [x] Discovery remains separate from authority. Record effects, conflict receipts and checkpoints share the local database transaction. Audio uses verified staging and a recoverable publish journal under a validated receiving root. No peer opens the other desktop database. (evidence: Phase 0 exit HV AGREE 99/98. Findings T61, T64B, T64C, T64D. Real scoped local repositories verify isolated receiving ownership, shared transaction boundaries and exact staged audio. Verdict: docs/receipts/hv/20261204T131149-beets-man-phase-zero-exit-r02.verdict.json. Full QBrain verdict turn req-20261204T184530Z-prompt-ab6e.)
 
 ## TR-PLAYBACKPROFILE-ARCH-001
 
@@ -158,8 +158,8 @@ Scope: layer-1+
 **Status:** pending
 Scope: layer-1+
 **Acceptance Criteria:**
-- [ ] The desktop and host use separate LiteDB files behind typed repository adapters. Each write transaction atomically commits the related records, operation receipts, and applicable revision or delivery state.
-- [ ] The C4 workspace defines the desktop and host LiteDB collections, their document keys and fields, and their logical relationships. The entity views match the repository collection inventory.
+- [x] The desktop and host use separate LiteDB files behind typed repository adapters. Each write transaction atomically commits the related records, operation receipts, and applicable revision or delivery state. (evidence: Phase 0 exit HV AGREE 99/98. Findings E02, T3A, T5C. Typed Desktop and Host LiteDB repositories, independently owned records and atomic batch/receipt/replay behavior. The subsequent Slice 003 review also passed the exact criterion in row 17. Verdict: docs/receipts/hv/20261204T131149-beets-man-phase-zero-exit-r02.verdict.json. Full QBrain verdict turn req-20261204T184530Z-prompt-ab6e.)
+- [ ] The C4 workspace defines the desktop and host LiteDB collections, their document keys and fields, and their logical relationships. The entity views match the repository collection inventory. (evidence: Slice 003 implementation-exit HV row 18 FAIL, findings F09. All 17 symbols are enumerated and the syntax receipt matches current C4 bytes. The dedicated test compares full scoped writer spans for 12 and checks selected fields on retained records. The baseline comparator and specific envelope/occurrence cases cover additional pieces. They leave incomplete current writer, reader and relationship parity for the scoped retained records. Verdict: /mnt/dev/beets-man-slice-003-external/slice-003-implementation-20261205T231117-complete/verdict.json.)
 
 ## TR-SETTINGS-ARCH-001
 
@@ -169,7 +169,7 @@ Scope: layer-1+
 Scope: layer-1+
 **Acceptance Criteria:**
 - [x] Resolve a validated desktop-local whitespace preference through the typed preference CQRS contracts and existing local preference repository. Bind the accepted value to shared Avalonia spacing resources before mounting the configured desktop and on successful Toolkit Apply or Reset. Use effective font size and padding for grid minimums, preserving wrapping and usable control and resize targets. Preserve existing preference records and host defaults. (evidence: Frozen Phase 0 b57bb02 passed. Independent findings T51,U01,T5A in docs/receipts/hv/20261204T123826-beets-man-phase-zero-exit-r01.verdict.md and docs/receipts/hv/20261204T131149-beets-man-phase-zero-exit-r02.verdict.md. Full verdict in QBrain req-20261204T184530Z-prompt-ab6e.)
-- [x] The Avalonia Settings workspace uses reusable adaptive navigation, settings cards and one-level expanders for existing subordinate options. Keyboard focus, automation names, theme, whitespace and logical busy feedback work in both sizes. Bind the existing CommunityToolkit.Mvvm commands and CQRS contracts, keeping current settings persistence and local versus shared behavior. (evidence: Frozen Phase 0 b57bb02 passed. Independent findings F03C,T5A in docs/receipts/hv/20261204T123826-beets-man-phase-zero-exit-r01.verdict.md and docs/receipts/hv/20261204T131149-beets-man-phase-zero-exit-r02.verdict.md. Full verdict in QBrain req-20261204T184530Z-prompt-ab6e.)
+- [ ] The Avalonia Settings workspace uses reusable adaptive navigation, settings cards and one-level expanders for existing subordinate options. Keyboard focus, automation names, theme, whitespace and logical busy feedback work in both sizes. Bind the existing CommunityToolkit.Mvvm commands and CQRS contracts, keeping current settings persistence and local versus shared behavior. (evidence: Slice 003 implementation-exit HV row 20 FAIL, findings F10. Real mounted controls preserve import override and artwork across both decisions, themes and sizes. General connected Settings does not bind Library review focus, busy state and spacing to that same override transaction. Verdict: /mnt/dev/beets-man-slice-003-external/slice-003-implementation-20261205T231117-complete/verdict.json. Previous evidence: Frozen Phase 0 b57bb02 passed. Independent findings F03C,T5A in docs/receipts/hv/20261204T123826-beets-man-phase-zero-exit-r01.verdict.md and docs/receipts/hv/20261204T131149-beets-man-phase-zero-exit-r02.verdict.md. Full verdict in QBrain req-20261204T184530Z-prompt-ab6e.)
 
 ## TR-STARTUP-DESKTOP-001
 

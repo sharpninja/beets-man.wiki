@@ -148,7 +148,7 @@ FR-LIBRARYREPLICA-001#ac-local-review -> ReplicaBatchAndDeletionRemainReviewable
 FR-LIBRARYREPLICA-001#ac-recovery-snapshot -> ReplicaRecoverySnapshotIsReadOnly. A read-only snapshot stored outside LiteDB supports setup or recovery. It is disposable and local native beets remains the writable library after enrollment.
 
 **Acceptance Criteria:**
-- [ ] Every referenced functional criterion has mock-first coverage with negative controls and an equivalent production-bound result.
+- [ ] Every referenced functional criterion has mock-first coverage with negative controls and an equivalent production-bound result. (evidence: Slice 003 implementation-exit HV row 16 FAIL, findings F04, F05, F07, F08, F11, F16. Pending media shares the approved oracle, and both stock copy tests bind substantial original inputs. The final pack lacks an equivalent production observation for all approved baseline exclusions and retained prefix, scoped restart, listener ordering and physical partial conflict assertions. Verdict: /mnt/dev/beets-man-slice-003-external/slice-003-implementation-20261205T231117-complete/verdict.json.)
 
 
 ## TEST-MEDIAWORKFLOW
@@ -177,7 +177,7 @@ FR-MUSICGRID-001#ac-rating -> MusicGridSharedBehaviors. Pointer and keyboard can
 FR-MUSICGRID-001#ac-rating-batch -> TrackRatingBatch_MatchesContract. Batch mode stages ratings locally for review and revert. A peer sees a rating only after approved commit, and standalone changes remain local.
 
 **Acceptance Criteria:**
-- [x] Every referenced functional criterion has mock-first coverage with negative controls and an equivalent production-bound result. (evidence: Slice implementation-exit HV AGREE 99/100 at 6b65b6599095affb2e81beed59df06989005d473. Exact criterion and native test readback in .worktrees/beets-implementation/docs/receipts/hv/20261205T024922-beets-man-slice-002-implementation-exit-r09.verdict.md.)
+- [ ] Every referenced functional criterion has mock-first coverage with negative controls and an equivalent production-bound result. (evidence: Slice 003 I03/F15 FAIL (inherited regression evidence). The changed native range and selection route lacks an independently reviewed production-bound equivalent. Verdict: /mnt/dev/beets-man-slice-003-external/slice-003-implementation-20261205T231117-complete/verdict.json. Previous evidence: Slice implementation-exit HV AGREE 99/100 at 6b65b6599095affb2e81beed59df06989005d473. Exact criterion and native test readback in .worktrees/beets-implementation/docs/receipts/hv/20261205T024922-beets-man-slice-002-implementation-exit-r09.verdict.md.)
 
 
 ## TEST-MUSICVIDEO
@@ -207,7 +207,7 @@ FR-NATIVELIBRARY-001#ac-inspection -> NativeLibraryInspection. The listener can 
 FR-NATIVELIBRARY-001#ac-startup-experience -> NativeSetupPreservesStartupExperience. Startup shows the Beets Man icon, branding and clickable repository link, then opens setup, repair, or the workspace. Setup actions are readable in normal, hovered and pressed states in both themes. Invalid configuration or an unavailable catalog opens recoverable repair.
 
 **Acceptance Criteria:**
-- [ ] Every referenced functional criterion has mock-first coverage with negative controls and an equivalent production-bound result.
+- [ ] Every referenced functional criterion has mock-first coverage with negative controls and an equivalent production-bound result. (evidence: Slice 003 implementation-exit HV row 14 FAIL, findings F06, F11. The original mock gate and current positive startup/configuration bindings are identifiable. Current assertion and harness edits lack a complete versioned pre-edit receipt. The Toolkit and migration-owner pieces also leave the approved composed legacy workflow unbound. Verdict: /mnt/dev/beets-man-slice-003-external/slice-003-implementation-20261205T231117-complete/verdict.json.)
 
 
 ## TEST-PEERSYNC
@@ -222,7 +222,7 @@ DirectPeerSyncAcceptanceTests.CommittedRecords_MatchesContract (FR-PEERSYNC-001#
 DirectPeerSyncAcceptanceTests.MissingAudio_MatchesContract (FR-PEERSYNC-001#ac-missing-audio): When both operators agree to the applicable audio direction, the receiving desktop retrieves only missing approved audio under its chosen local root. Matching content is reused. Interrupted transfers resume, modified bytes and unsafe paths are rejected, and an existing local file survives a failed or conflicting transfer. File removal stays separately reviewed.
 
 **Acceptance Criteria:**
-- [ ] Every linked FR criterion passes with discriminating mocks and production-bound checks. Native Windows and Linux peers demonstrate discovery, reciprocal approval, shared baseline, offline replay and conflict resolution, approved missing audio, recovery and revocation without a separate host.
+- [x] Every linked FR criterion passes with discriminating mocks and production-bound checks. Native Windows and Linux peers demonstrate discovery, reciprocal approval, shared baseline, offline replay and conflict resolution, approved missing audio, recovery and revocation without a separate host. (evidence: Phase 0 exit HV AGREE 99/98. Findings T62, T64A, T64B, T64C, T64D, U04. Discriminating mocks and the production-bound physical Windows/Linux peer review cover approval, baseline, replay, conflict, audio and revocation. Verdict: docs/receipts/hv/20261204T131149-beets-man-phase-zero-exit-r02.verdict.json. Full QBrain verdict turn req-20261204T184530Z-prompt-ab6e.)
 
 
 ## TEST-PLAYBACKPROFILE
@@ -323,7 +323,7 @@ SETTINGSAcceptanceTests.Shortcuts_MatchesContract (FR-SETTINGS-001#ac-shortcuts)
 Run with an independent correct fake and reject a deliberate incorrect outcome for each case. Bind the same cases and assertions to production.
 
 **Acceptance Criteria:**
-- [ ] WhitespacePreference_MatchesContract proves the three values, Normal fallback for absent and invalid stored values, idempotent application, persistence after reopening, stale or failed write recovery, local reset, and no shared publication in connected and standalone composition.
+- [x] WhitespacePreference_MatchesContract proves the three values, Normal fallback for absent and invalid stored values, idempotent application, persistence after reopening, stale or failed write recovery, local reset, and no shared publication in connected and standalone composition. (evidence: Phase 0 exit HV AGREE 99/98. Findings T51, U01, U03. The exact contract AC is identified in the Phase 0 requirement-to-change matrix and covered by the accepted preference and measured native whitespace evidence. Verdict: docs/receipts/hv/20261204T131149-beets-man-phase-zero-exit-r02.verdict.json. Full QBrain verdict turn req-20261204T184530Z-prompt-ab6e.)
 
 ### TEST-SETTINGS-002
 
@@ -331,7 +331,7 @@ Propagate defaults between running desktops and exercise OS-level hotkey registr
 
 **Acceptance Criteria:**
 - [x] WhitespaceLayout_MatchesContract proves the Appearance choices, promotion after Apply, failure and Reset outcomes, ordered spacing on open and newly opened desktop surfaces, restart startup spacing, theme independence, Normal parity, and representative wrapped-grid, font-relative minimum and hit-target behavior in narrow and normal layouts. (evidence: Frozen Phase 0 b57bb02 passed. Independent findings T51,U01 in docs/receipts/hv/20261204T123826-beets-man-phase-zero-exit-r01.verdict.md and docs/receipts/hv/20261204T131149-beets-man-phase-zero-exit-r02.verdict.md. Full verdict in QBrain req-20261204T184530Z-prompt-ab6e.)
-- [x] FluentSettingsLayout_MatchesContract verifies category navigation, order, action availability, keyboard focus and unclipped card controls at narrow and wide sizes on Windows and Linux. Verify both themes, existing draft, Apply and reset workflows, and standalone and connected Settings. Run discriminating mock cases before implementation and bind the same observations to the real Settings workspace. (evidence: Frozen Phase 0 b57bb02 passed. Independent findings F03C,F03 in docs/receipts/hv/20261204T123826-beets-man-phase-zero-exit-r01.verdict.md and docs/receipts/hv/20261204T131149-beets-man-phase-zero-exit-r02.verdict.md. Full verdict in QBrain req-20261204T184530Z-prompt-ab6e.)
+- [ ] FluentSettingsLayout_MatchesContract verifies category navigation, order, action availability, keyboard focus and unclipped card controls at narrow and wide sizes on Windows and Linux. Verify both themes, existing draft, Apply and reset workflows, and standalone and connected Settings. Run discriminating mock cases before implementation and bind the same observations to the real Settings workspace. (evidence: Slice 003 implementation-exit HV row 22 FAIL, findings F10. The headless override fixture starts directly in Library Settings with the local owner. Native standalone and connected windows exercise the general Settings driver. The current cases leave the original same-case connected override and keyboard/spacing/busy observations unbound. Packaged two-platform qualification is scheduled at validation-exit. Verdict: /mnt/dev/beets-man-slice-003-external/slice-003-implementation-20261205T231117-complete/verdict.json. Previous evidence: Frozen Phase 0 b57bb02 passed. Independent findings F03C,F03 in docs/receipts/hv/20261204T123826-beets-man-phase-zero-exit-r01.verdict.md and docs/receipts/hv/20261204T131149-beets-man-phase-zero-exit-r02.verdict.md. Full verdict in QBrain req-20261204T184530Z-prompt-ab6e.)
 
 
 ## TEST-STARTUP

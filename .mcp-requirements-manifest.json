@@ -1,7 +1,7 @@
 {
   "schema": "mcp-requirements-wiki/v1",
   "platform": "github",
-  "generatedAtUtc": "2026-11-29T16:27:09.7117011+00:00",
+  "generatedAtUtc": "2026-12-12T12:39:06.8333543+00:00",
   "documents": [
     "Home.md",
     "Functional-Requirements.md",
@@ -23,6 +23,17 @@
     "Storyboard-Manifest.md",
     "Use-Case-Index.md",
     "UI-Test-Specifications.md",
-    "UI-Coverage-Inventory.md"
+    "UI-Coverage-Inventory.md",
+    "Direct-Desktop-Sync.md",
+    "Track-Ratings.md",
+    "Follow-On-Architecture.md",
+    "Phase-Zero-Music-Grid.md",
+    "Phase-Zero-Direct-Sync.md",
+    "Phase-Zero-Settings-Design.md",
+    "Phase-Zero-UI-Spacing.md",
+    "Phase-Zero-Desktop-UI-Evidence.md",
+    "Follow-On-C4-Views.md",
+    "Follow-On-Storyboard-Manifest.md",
+    "Follow-On-UI-Traceability.md"
   ]
 }
